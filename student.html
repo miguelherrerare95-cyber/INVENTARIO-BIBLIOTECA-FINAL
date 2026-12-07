@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Libros - Consulta Estudiantil</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="student-search-input" placeholder="Buscar libro...">
+        </div>
+
+        <div class="header-institucional">
+            <img src="images/cintillo.jpg" alt="Cintillo Universitario" class="img-cintillo">
+            <img src="images/logo.jpg" alt="Logo PNF Informática" class="img-logo-pnf">
+        </div>
+
+        <div class="user-profile">
+            <a href="index.html" class="btn-logout" style="text-decoration: none;">Salir / Inicio</a>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <h2>Menú</h2>
+            <ul>
+                <li><a href="student.html" class="active"><i class="fa-solid fa-book"></i> Catálogo de Libros</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="content-header">
+                <h1>Catálogo de Libros</h1>
+            </div>
+
+            <section class="metrics-cards">
+                <div class="card">
+                    <h3>Total Libros</h3>
+                    <p id="student-total-books">0</p>
+                </div>
+            </section>
+
+            <section class="table-container">
+                <table id="student-books-table">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Serial</th>
+                            <th>Categoría</th>
+                            <th>Año</th>
+                            <th>Detalles</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-books-body"></tbody>
+                </table>
+            </section>
+
+            <div id="student-pagination-wrapper" class="pagination-container"></div>
+        </main>
+    </div>
+
+    <!-- Modal Tarjeta para Ver Detalles del Libro (Solo consulta) -->
+    <div id="info-modal" class="modal">
+        <div class="modal-content info-modal-card">
+            <span class="close-modal" id="close-info-modal">&times;</span>
+            <h2 class="info-modal-title"><i class="fa-solid fa-circle-info"></i> Detalles del Libro</h2>
+            <div id="info-book-details" class="info-details-list"></div>
+            <div class="info-modal-actions">
+                <button type="button" id="close-info-btn" class="btn-info-accept">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/student.js"></script>
+</body>
+</html>
